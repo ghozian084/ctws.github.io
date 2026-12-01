@@ -73,7 +73,10 @@
 
         th { background: #f8fafc; position: sticky; z-index: 10; }
         .tr-chapter th { top: 0; height: 40px; text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--text-main); border-bottom: 2px solid var(--border-light); background: #e2e8f0; }
-        .tr-exercise th { top: 40px; border-bottom: 2px solid var(--border-light); }
+        .tr-topic th { top: 40px; height: 52px; text-align: center; vertical-align: middle; font-size: 0.78rem; font-weight: 600; color: #334155; background: #f1f5f9; white-space: normal; padding: 0.35rem 0.6rem; }
+        .topic-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; }
+        .topic-empty { color: var(--text-muted); font-style: italic; font-weight: 500; }
+        .tr-exercise th { top: 92px; border-bottom: 2px solid var(--border-light); }
         td:first-child, .sticky-col { position: sticky; left: 0; background: var(--bg-card); z-index: 11; border-right: 2px solid var(--border-light); box-shadow: 2px 0 5px rgba(0,0,0,0.02); }
         .sticky-corner { z-index: 20 !important; background: #f8fafc !important; vertical-align: bottom; padding-bottom: 1rem; }
 
@@ -391,6 +394,7 @@
                 const colsLength = response.table.cols.length;
 
                 const IDX_CHAPTER = 0;   
+                const IDX_TOPIC = 1;
                 const IDX_EXERCISE = 2;  
                 const IDX_PAGE = 3;      
                 const IDX_STUDENTS_START = 4;
@@ -505,7 +509,7 @@
                 }
 
                 html += `<table><thead><tr class="tr-chapter">`;
-                html += `<th rowspan="2" class="sticky-col sticky-corner">Student Name</th>`; 
+                html += `<th rowspan="3" class="sticky-col sticky-corner">Student Name</th>`; 
                 
                 if (isFiltered) {
                     html += `<th>${linkify(selectedChapterName)}</th>`;
@@ -514,7 +518,28 @@
                         html += `<th colspan="${chap.span}">${linkify(chap.name)}</th>`;
                     });
                 }
-                if (!isFiltered) html += `<th rowspan="2" class="col-pct">Persentase<br><button class="btn-copy-pct" onclick="copyAllPercentages(this)" title="Salin semua persentase (satu baris per siswa, urutan sesuai tabel)">📋 Copy</button></th>`;
+                if (!isFiltered) html += `<th rowspan="3" class="col-pct">Persentase<br><button class="btn-copy-pct" onclick="copyAllPercentages(this)" title="Salin semua persentase (satu baris per siswa, urutan sesuai tabel)">📋 Copy</button></th>`;
+                html += `</tr><tr class="tr-topic">`;
+
+                // Topic row: consecutive columns with the same (non-empty) topic inside the same
+                // chapter are merged into one cell, e.g. two exercises under "1.2 Multiple and factors".
+                const chapterOfCol = [];
+                { let c = 1; chapters.forEach((ch, i) => { for (let k = 0; k < ch.span; k++) chapterOfCol[c++] = i; }); }
+                for (let i = 0; i < visibleCols.length; ) {
+                    const c = visibleCols[i];
+                    const topic = getCellText(IDX_TOPIC, c);
+                    let span = 1;
+                    while (topic && i + span < visibleCols.length) {
+                        const n = visibleCols[i + span];
+                        if (n !== c + span || chapterOfCol[n] !== chapterOfCol[c] || getCellText(IDX_TOPIC, n) !== topic) break;
+                        span++;
+                    }
+                    const inner = topic
+                        ? `<span class="topic-text" title="${escapeHtml(topic)}">${linkify(topic)}</span>`
+                        : `<span class="topic-text topic-empty">—</span>`;
+                    html += `<th colspan="${span}">${inner}</th>`;
+                    i += span;
+                }
                 html += `</tr><tr class="tr-exercise">`;
                 
                 for (const c of visibleCols) {
