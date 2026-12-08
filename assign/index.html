@@ -92,7 +92,11 @@
         /* --- Percentage Column --- */
         .col-pct { position: sticky; right: 0; z-index: 11; background: var(--bg-card); border-left: 2px solid var(--border-light); text-align: center; box-shadow: -2px 0 5px rgba(0,0,0,0.02); }
         th.col-pct { z-index: 20; background: #f8fafc; vertical-align: bottom; padding-bottom: 1rem; }
-        td.col-pct { font-weight: 800; font-variant-numeric: tabular-nums; user-select: all; cursor: copy; }
+        td.col-pct { font-weight: 800; font-variant-numeric: tabular-nums; user-select: text; cursor: copy; }
+        /* While dragging inside the percentage column, only that column can be selected,
+           so a mouse drag + Ctrl/Cmd+C copies just the percentages (one per line). */
+        table.select-pct th, table.select-pct td:not(.col-pct) { user-select: none; }
+        th.col-pct .pct-title { cursor: copy; }
         td.col-pct:hover { background: #eef2ff; }
         td.col-pct.copied { background: var(--badge-green-bg); color: var(--badge-green-text); }
         .pct-low { color: var(--badge-red-text); }
@@ -380,6 +384,24 @@
             copyText(values.join('\n'), btn);
         }
 
+        // Column-only selection for the percentage column: a drag that starts in a
+        // percentage cell selects only percentage cells, and Ctrl/Cmd+C copies just
+        // those values, one per line, ready to paste into one spreadsheet column.
+        document.addEventListener('mousedown', (e) => {
+            const table = document.querySelector('#table-container table');
+            if (!table) return;
+            table.classList.toggle('select-pct', !!e.target.closest('td.col-pct'));
+        });
+        document.addEventListener('copy', (e) => {
+            const table = document.querySelector('#table-container table.select-pct');
+            const sel = window.getSelection();
+            if (!table || !sel || sel.isCollapsed) return;
+            const cells = Array.from(table.querySelectorAll('td.col-pct')).filter(td => sel.containsNode(td, true));
+            if (cells.length < 1) return;
+            e.clipboardData.setData('text/plain', cells.map(td => td.dataset.pct).join('\n'));
+            e.preventDefault();
+        });
+
         function processSheetData(response) {
             document.getElementById('btn-refresh').classList.remove('spinning');
             lastSheetResponse = response;
@@ -518,7 +540,7 @@
                         html += `<th colspan="${chap.span}">${linkify(chap.name)}</th>`;
                     });
                 }
-                if (!isFiltered) html += `<th rowspan="3" class="col-pct">Persentase<br><button class="btn-copy-pct" onclick="copyAllPercentages(this)" title="Salin semua persentase (satu baris per siswa, urutan sesuai tabel)">📋 Copy</button></th>`;
+                if (!isFiltered) html += `<th rowspan="3" class="col-pct"><span class="pct-title" onclick="copyAllPercentages(this.parentNode.querySelector('.btn-copy-pct'))" title="Klik untuk menyalin seluruh kolom persentase">Persentase</span><br><button class="btn-copy-pct" onclick="copyAllPercentages(this)" title="Salin semua persentase (satu baris per siswa, urutan sesuai tabel)">📋 Copy</button></th>`;
                 html += `</tr><tr class="tr-topic">`;
 
                 // Topic row: consecutive columns with the same (non-empty) topic inside the same
