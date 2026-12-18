@@ -126,7 +126,59 @@
         .btn-steam { background-color: #e8f5e9; color: #2e7d32; }
         .btn-mathmap { background-color: #f3e5f5; color: #6a1b9a; }
         .btn-ai { background-color: #ffebee; color: #c62828; }
-        .btn-immersive { background-color: #e0f2f1; color: #00695c; } 
+        .btn-immersive { background-color: #e0f2f1; color: #00695c; }
+        .btn-geo { background-color: #e8f5e9; color: #1b5e20; }
+        .btn-numon { background-color: #fffde7; color: #f57f17; }
+        .btn-gesture { background-color: #ede7f6; color: #5e35b1; }
+        .btn-tool { background-color: #eceff1; color: #37474f; }
+        .btn-school { background-color: #e8eaf6; color: #283593; }
+
+        /* Judul kelompok web app */
+        .apps-section {
+            padding: 25px 25px 5px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+        .apps-section > h2 {
+            font-size: 1.2em;
+            color: var(--primary);
+            margin: 0 0 5px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .group-title {
+            font-size: 0.8em;
+            font-weight: 700;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 20px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .group-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #eee;
+        }
+        .apps-section .main-links {
+            padding: 0 0 10px;
+            border-bottom: none;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        }
+        .btn-link small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.78em;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+        .btn-link .btn-text { text-align: left; }
+        .btn-link i { font-size: 1.2em; width: 22px; text-align: center; }
+        .apps-section .btn-link { justify-content: flex-start; }
 
         .btn-link:hover {
             transform: translateY(-3px);
@@ -297,40 +349,89 @@
         </div>
     </div>
 
-    <!-- Tombol Utama -->
-    <div class="main-links">
-        <a href="kit" target="_blank" class="btn-link btn-kit">
-            <i class="fas fa-toolbox"></i> Mathematics Lesson Kit 2026
-        </a>
-        <!-- Website Terbaru -->
-        <a href="https://learncircle.alhazed.my.id" target="_blank" class="btn-link btn-learncircle">
-            <i class="fas fa-chalkboard-user"></i> Learn Circle
-        </a>
-        <a href="https://qed.alhazed.my.id" target="_blank" class="btn-link btn-qed">
-            <i class="fas fa-square-root-variable"></i> Q.E.D
-        </a>
-        <a href="https://ice.alhazed.my.id" target="_blank" class="btn-link btn-ice">
-            <i class="fas fa-snowflake"></i> ICE
-        </a>
-        <a href="https://jejakaljabar.alhazed.my.id" target="_blank" class="btn-link btn-jejak">
-            <i class="fas fa-shoe-prints"></i> Jejak Aljabar
-        </a>
-        <!-- Akhir Website Terbaru -->
-        <a href="https://mr-ghozi.vercel.app" target="_blank" class="btn-link btn-media">
-            <i class="fas fa-laptop-code"></i> Learning Media (Old Ver)
-        </a>
-        <a href="https://linktr.ee/mrghozisemesta" target="_blank" class="btn-link btn-steam">
-            <i class="fas fa-atom"></i> STEAM Learning
-        </a>
-        <a href="https://mathinmaps-trial.vercel.app/" target="_blank" class="btn-link btn-mathmap">
-            <i class="fas fa-map-marked-alt"></i> Mathinmaps 2.0 (Reborn)
-        </a>
-        <a href="https://stem-trails-task-ai.vercel.app/" target="_blank" class="btn-link btn-ai">
-            <i class="fas fa-robot"></i> Trails Task Generator (Beta)
-        </a>
-        <a href="https://3dimmersiveeditor.vercel.app/" target="_blank" class="btn-link btn-immersive">
-            <i class="fas fa-vr-cardboard"></i> Immersive Lab (Beta)
-        </a>
+    <!-- Daftar Web App -->
+    <div class="apps-section">
+        <h2>Web App</h2>
+
+        <div class="group-title"><i class="fas fa-star"></i> Unggulan</div>
+        <div class="main-links">
+            <a href="kit" target="_blank" class="btn-link btn-kit">
+                <i class="fas fa-toolbox"></i><span class="btn-text">Mathematics Lesson Kit 2026<small>Perangkat & LKPD per kelas</small></span>
+            </a>
+            <a href="https://qed.alhazed.my.id" target="_blank" class="btn-link btn-qed">
+                <i class="fas fa-square-root-variable"></i><span class="btn-text">Q.E.D<small>Cambridge, Merdeka, OSN, TKA</small></span>
+            </a>
+            <a href="https://jejakaljabar.alhazed.my.id" target="_blank" class="btn-link btn-jejak">
+                <i class="fas fa-shoe-prints"></i><span class="btn-text">Jejak Aljabar<small>Petualangan aljabar</small></span>
+            </a>
+            <a href="https://learncircle.alhazed.my.id" target="_blank" class="btn-link btn-learncircle">
+                <i class="fas fa-chalkboard-user"></i><span class="btn-text">Learn Circle<small>Interaksi gestur tubuh (AI)</small></span>
+            </a>
+            <a href="https://ice.alhazed.my.id" target="_blank" class="btn-link btn-ice">
+                <i class="fas fa-snowflake"></i><span class="btn-text">ICE<small>Game ice breaking kelas</small></span>
+            </a>
+        </div>
+
+        <div class="group-title"><i class="fas fa-gamepad"></i> Media & Game Interaktif</div>
+        <div class="main-links">
+            <a href="https://geotrails.alhazed.my.id" target="_blank" class="btn-link btn-geo">
+                <i class="fas fa-map-location-dot"></i><span class="btn-text">GeoTrails<small>Math Trail virtual</small></span>
+            </a>
+            <a href="https://numon.alhazed.my.id" target="_blank" class="btn-link btn-numon">
+                <i class="fas fa-location-crosshairs"></i><span class="btn-text">Jelajah Numon<small>GPS + AR matematika</small></span>
+            </a>
+            <a href="https://geogesture.alhazed.my.id" target="_blank" class="btn-link btn-gesture">
+                <i class="fas fa-hand"></i><span class="btn-text">Geo Gesture<small>Geometri dengan gestur tangan</small></span>
+            </a>
+            <a href="https://3dimmersive.alhazed.my.id" target="_blank" class="btn-link btn-immersive">
+                <i class="fas fa-vr-cardboard"></i><span class="btn-text">Immersive Lab (Beta)<small>Editor 3D imersif</small></span>
+            </a>
+            <a href="https://mathinmaps.alhazed.my.id" target="_blank" class="btn-link btn-mathmap">
+                <i class="fas fa-map-marked-alt"></i><span class="btn-text">Mathinmaps 2.0 (Reborn)<small>Math trail berbasis peta</small></span>
+            </a>
+            <a href="https://stemtrails-ai.alhazed.my.id" target="_blank" class="btn-link btn-ai">
+                <i class="fas fa-robot"></i><span class="btn-text">Trails Task Generator (Beta)<small>Buat tugas trail dengan AI</small></span>
+            </a>
+        </div>
+
+        <div class="group-title"><i class="fas fa-calculator"></i> Alat Matematika</div>
+        <div class="main-links">
+            <a href="https://algebra.alhazed.my.id" target="_blank" class="btn-link btn-tool">
+                <i class="fas fa-superscript"></i><span class="btn-text">Algebra Solve</span>
+            </a>
+            <a href="https://integral.alhazed.my.id" target="_blank" class="btn-link btn-tool">
+                <i class="fas fa-wave-square"></i><span class="btn-text">Integral App</span>
+            </a>
+            <a href="https://statistic.alhazed.my.id" target="_blank" class="btn-link btn-tool">
+                <i class="fas fa-chart-column"></i><span class="btn-text">Statistic</span>
+            </a>
+        </div>
+
+        <div class="group-title"><i class="fas fa-school"></i> Kelas & Sekolah</div>
+        <div class="main-links">
+            <a href="https://mirrorsta.alhazed.my.id" target="_blank" class="btn-link btn-school">
+                <i class="fas fa-display"></i><span class="btn-text">MirrorSta<small>Screen mirroring via PIN</small></span>
+            </a>
+            <a href="https://jejakpos.alhazed.my.id" target="_blank" class="btn-link btn-school">
+                <i class="fas fa-flag-checkered"></i><span class="btn-text">Jejak Pos<small>Lomba cari jejak 10 pos</small></span>
+            </a>
+            <a href="https://sosemesta.alhazed.my.id" target="_blank" class="btn-link btn-school">
+                <i class="fas fa-medal"></i><span class="btn-text">SO Semesta<small>Pengumuman seleksi olimpiade</small></span>
+            </a>
+            <a href="https://ielts.alhazed.my.id" target="_blank" class="btn-link btn-school">
+                <i class="fas fa-language"></i><span class="btn-text">IELTS Harian<small>Latihan vocab harian</small></span>
+            </a>
+        </div>
+
+        <div class="group-title"><i class="fas fa-box-archive"></i> Lainnya</div>
+        <div class="main-links">
+            <a href="https://mrghozi.alhazed.my.id" target="_blank" class="btn-link btn-media">
+                <i class="fas fa-laptop-code"></i><span class="btn-text">Learning Media (Old Ver)</span>
+            </a>
+            <a href="https://linktr.ee/mrghozisemesta" target="_blank" class="btn-link btn-steam">
+                <i class="fas fa-atom"></i><span class="btn-text">STEAM Learning</span>
+            </a>
+        </div>
     </div>
 
     <!-- BAGIAN TENTANG SAYA -->
